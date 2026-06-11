@@ -1,0 +1,20 @@
+# Named run groups for cube-factor-analysis.
+#
+# Each [groups.<name>] table defines a group. All keys are optional:
+#   runs              list of run directory names; omit to use every discovered run
+#   x_factor          Run attribute used as the primary axis (default "ranks")
+#   complement_factor secondary axis label, e.g. "threads"
+#   baseline          run name used as the comparison baseline
+#
+# Analyse a group with:  cube-factor-analysis --root <runs> --groups-file groups.toml --group <name>
+
+[groups.full-sweep]
+x_factor = "ranks"
+complement_factor = "threads"
+baseline = "32x4"
+
+[groups.mpi-heavy]
+runs = ["16x8", "32x4", "64x2", "128x1"]
+x_factor = "ranks"
+complement_factor = "threads"
+baseline = "32x4"
