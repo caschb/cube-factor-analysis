@@ -1,7 +1,7 @@
 # cube-factor-analysis
 
 Differential factor analysis of CUBE / Scalasca run groups, built on
-[pycubetools](../pycubetools).
+[pycubetools](https://github.com/caschb/pycubetools).
 
 Given a set of profiled runs whose directory names encode a configuration as
 `<ranks>x<threads>` (e.g. `32x4`), this tool treats the run attributes (ranks,
