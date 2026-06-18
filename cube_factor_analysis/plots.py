@@ -34,8 +34,8 @@ _DPI = 120
 
 
 def _run_labels(group: RunGroup) -> list[str]:
-    """Return ``ranks×threads`` axis labels in group order."""
-    return [f"{r.ranks}×{r.threads}" for r in group.runs]
+    """Return ``ranksxthreads`` axis labels in group order."""
+    return [f"{r.ranks}x{r.threads}" for r in group.runs]
 
 
 def _finish(fig: plt.Figure, out: Path) -> Path:
@@ -61,7 +61,7 @@ def wallclock_and_scaling(scaling: pl.DataFrame, group: RunGroup, out: Path) -> 
     ax.set_xticks(list(x))
     ax.set_xticklabels(labels, rotation=45, ha="right")
     ax.set_xlabel(
-        f"{group.x_factor.name} × {group.complement_factor.name}"
+        f"{group.x_factor.name} x {group.complement_factor.name}"
         if group.complement_factor
         else group.x_factor.name
     )
@@ -92,7 +92,7 @@ def time_breakdown_stacked(breakdown: pl.DataFrame, group: RunGroup, out: Path) 
     ax.set_ylabel("Per-thread mean time (s)")
     ax.set_xticks(list(x))
     ax.set_xticklabels(labels, rotation=45, ha="right")
-    ax.set_xlabel("ranks × threads")
+    ax.set_xlabel("ranks x threads")
     ax.set_title("Time breakdown by region class")
     ax.legend(fontsize=8)
     return _finish(fig, out)
@@ -152,10 +152,7 @@ def imbalance_box(distribution: pl.DataFrame, group: RunGroup, out: Path) -> Pat
     """Box plot of the per-thread time distribution with the imbalance factor."""
     labels = _run_labels(group)
     positions = range(1, len(labels) + 1)
-    data = [
-        distribution.filter(pl.col("run") == run.name)["value"].to_list()
-        for run in group.runs
-    ]
+    data = [distribution.filter(pl.col("run") == run.name)["value"].to_list() for run in group.runs]
     factor = [max(vals) / (sum(vals) / len(vals)) if vals else 1.0 for vals in data]
 
     fig, ax = plt.subplots(figsize=_FIGSIZE)
@@ -163,11 +160,14 @@ def imbalance_box(distribution: pl.DataFrame, group: RunGroup, out: Path) -> Pat
     ax.set_ylabel("Per-thread time (s)")
     ax.set_xticks(list(positions))
     ax.set_xticklabels(labels, rotation=45, ha="right")
-    ax.set_xlabel("ranks × threads")
+    ax.set_xlabel("ranks x threads")
 
     ax2 = ax.twinx()
     ax2.plot(
-        list(positions), factor, color="#e45756", marker="s",
+        list(positions),
+        factor,
+        color="#e45756",
+        marker="s",
         label="imbalance factor (max/mean)",
     )
     ax2.axhline(1.0, color="#e45756", ls=":", lw=0.8)
