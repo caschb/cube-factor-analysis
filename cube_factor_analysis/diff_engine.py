@@ -49,7 +49,7 @@ def metric_matrix(
     which: str = "scout",
     cache: Path | None = None,
 ) -> pl.DataFrame:
-    """Return a wide metric × run matrix of per-thread-mean values.
+    """Return a wide metric x run matrix of per-thread-mean values.
 
     The first column is ``metric``; one further column per run (named by the
     run directory), ordered by the group's primary factor.
